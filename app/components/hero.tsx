@@ -32,15 +32,231 @@ export default function Hero() {
     pb-[15px]
   "
 >
-      {/* POZADÍ */}
+{/* POZADÍ – ORGANICKÝ VÍCEVRSTVÝ RELIÉF */}
 
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute -left-40 top-10 h-[450px] w-[450px] rounded-full bg-[#D9DCC6]/25 blur-[110px]" />
+<div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
 
-        <div className="absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-[#E7D8BB]/30 blur-[110px]" />
+  <div className="absolute inset-0 bg-[#F7F0E2]" />
 
-        <div className="absolute inset-0 bg-gradient-to-br from-[#F7F0E2] via-[#F7F0E2]/95 to-[#EFE6D4]/60" />
-      </div>
+  {/* ZÁKLADNÍ BAREVNÁ STRUKTURA */}
+
+  <div
+    className="absolute inset-0"
+    style={{
+      background: `
+        radial-gradient(ellipse at 15% 20%, #E8DDC9 0%, transparent 48%),
+        radial-gradient(ellipse at 85% 15%, #FFFCF5 0%, transparent 45%),
+        radial-gradient(ellipse at 75% 75%, #E6D7BE 0%, transparent 52%),
+        linear-gradient(135deg, #FAF5EA 0%, #F7F0E2 55%, #EEE3D0 100%)
+      `,
+    }}
+  />
+
+  {/* ORGANICKÉ RELIÉFNÍ TVARY */}
+
+  <svg
+    className="absolute inset-0 h-full w-full"
+    viewBox="0 0 1600 1000"
+    preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+
+      {/* SVĚTLÁ CHAMPAGNE */}
+
+      <linearGradient id="organicLight" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#FFFEF9" />
+        <stop offset="45%" stopColor="#F1E6D2" />
+        <stop offset="100%" stopColor="#D9C7A7" />
+      </linearGradient>
+
+      {/* TEPLÁ BÉŽOVÁ */}
+
+      <linearGradient id="organicBeige" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stopColor="#D8C8AC" />
+        <stop offset="50%" stopColor="#F1E7D5" />
+        <stop offset="100%" stopColor="#E4D3B7" />
+      </linearGradient>
+
+      {/* OBLASTI STÍNŮ */}
+
+      <linearGradient id="organicShadow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#A89572" stopOpacity="0.05" />
+        <stop offset="50%" stopColor="#9C896A" stopOpacity="0.20" />
+        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.08" />
+      </linearGradient>
+
+      {/* ROZPTÝLENÉ SVĚTLO */}
+
+      <filter
+        id="organicBlur"
+        x="-30%"
+        y="-30%"
+        width="160%"
+        height="160%"
+      >
+        <feGaussianBlur stdDeviation="28" />
+      </filter>
+
+      {/* MĚKKÝ PROSTOROVÝ STÍN */}
+
+      <filter
+        id="organicDepth"
+        x="-30%"
+        y="-30%"
+        width="160%"
+        height="170%"
+      >
+        <feGaussianBlur stdDeviation="18" />
+      </filter>
+
+    </defs>
+
+    {/* PRVNÍ VRSTVA – HORNÍ ORGANICKÁ PLOCHA */}
+
+    <path
+      d="
+        M-200 180
+        C80 20 280 45 450 130
+        C620 215 760 180 930 95
+        C1130 -5 1370 35 1800 190
+        L1800 -150
+        L-200 -150
+        Z
+      "
+      fill="url(#organicLight)"
+      opacity="0.65"
+    />
+
+    {/* STÍN POD HORNÍ VRSTVOU */}
+
+    <path
+      d="
+        M-200 180
+        C80 20 280 45 450 130
+        C620 215 760 180 930 95
+        C1130 -5 1370 35 1800 190
+      "
+      fill="none"
+      stroke="#A28D6C"
+      strokeWidth="65"
+      opacity="0.13"
+      filter="url(#organicDepth)"
+    />
+
+    {/* DRUHÁ VRSTVA – PLASTICKÁ VLNA */}
+
+    <path
+      d="
+        M-200 470
+        C100 330 270 360 460 440
+        C650 520 800 460 980 355
+        C1170 245 1400 330 1800 480
+        L1800 750
+        C1460 590 1270 540 1050 620
+        C820 710 650 690 420 590
+        C200 490 30 520 -200 650
+        Z
+      "
+      fill="url(#organicBeige)"
+      opacity="0.38"
+    />
+
+    {/* SVĚTELNÁ HRANA DRUHÉ VRSTVY */}
+
+    <path
+      d="
+        M-200 470
+        C100 330 270 360 460 440
+        C650 520 800 460 980 355
+        C1170 245 1400 330 1800 480
+      "
+      fill="none"
+      stroke="#FFFDF7"
+      strokeWidth="12"
+      opacity="0.40"
+      filter="url(#organicBlur)"
+    />
+
+    {/* VNITŘNÍ STÍN DRUHÉ VRSTVY */}
+
+    <path
+      d="
+        M-200 650
+        C200 520 400 560 620 640
+        C850 720 1040 640 1240 570
+        C1450 500 1610 590 1800 680
+      "
+      fill="none"
+      stroke="#9C896A"
+      strokeWidth="35"
+      opacity="0.12"
+      filter="url(#organicDepth)"
+    />
+
+    {/* TŘETÍ VRSTVA – SPODNÍ ORGANICKÝ RELIÉF */}
+
+    <path
+      d="
+        M-200 850
+        C100 700 300 710 500 790
+        C720 880 880 850 1080 750
+        C1280 650 1480 730 1800 850
+        L1800 1200
+        L-200 1200
+        Z
+      "
+      fill="url(#organicLight)"
+      opacity="0.55"
+    />
+
+    {/* STÍN SPODNÍHO RELIÉFU */}
+
+    <path
+      d="
+        M-200 850
+        C100 700 300 710 500 790
+        C720 880 880 850 1080 750
+        C1280 650 1480 730 1800 850
+      "
+      fill="none"
+      stroke="#9D8969"
+      strokeWidth="55"
+      opacity="0.14"
+      filter="url(#organicDepth)"
+    />
+
+    {/* JEMNÁ SVĚTELNÁ KONTURA */}
+
+    <path
+      d="
+        M-200 850
+        C100 700 300 710 500 790
+        C720 880 880 850 1080 750
+        C1280 650 1480 730 1800 850
+      "
+      fill="none"
+      stroke="#FFFFFF"
+      strokeWidth="5"
+      opacity="0.55"
+    />
+
+  </svg>
+
+  {/* DODATEČNÉ PROSTOROVÉ NASVÍCENÍ */}
+
+  <div
+    className="absolute inset-0"
+    style={{
+      background: `
+        radial-gradient(ellipse at 75% 30%, rgba(255,255,255,0.55), transparent 40%),
+        radial-gradient(ellipse at 20% 65%, rgba(255,255,255,0.30), transparent 40%),
+        radial-gradient(ellipse at 90% 85%, rgba(155,130,91,0.10), transparent 40%)
+      `,
+    }}
+  />
+
+</div>
 
       {/* BOTANIKA – LEVÝ HORNÍ ROH */}
 
